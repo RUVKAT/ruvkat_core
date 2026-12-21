@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.jpg" alt="RUVKAT Logo" width="420">
+  <img src="assets/ruvkat_logo.jpg" alt="RUVKAT Logo" width="420">
 </p>
 
 <h1 align="center">RUVKAT</h1>
