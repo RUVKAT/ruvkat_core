@@ -1,0 +1,605 @@
+OMNI_BASE/
+├── platformio.ini
+├── src/
+│   ├── ble/
+│   │   ├── arbitrator/
+│   │   │   ├── BleArbitrator.cpp
+│   │   │   └── BleHeaderPresenter.cpp
+│   │   ├── command/
+│   │   │   ├── CmdBleExecutor.cpp
+│   │   │   └── CmdRemoteBle.cpp
+│   │   ├── modes/
+│   │   │   ├── observer/
+│   │   │   │   ├── ui/
+│   │   │   │   │   └── Page_BleScan.cpp
+│   │   │   │   └── MainModeBleObserver.cpp
+│   │   │   ├── OFF/
+│   │   │   │   └── MainModeBleOff.cpp
+│   │   │   └── peripheral/
+│   │   │       ├── ui/
+│   │   │       │   └── Page_BlePeripheral.cpp
+│   │   │       └── MainModeBlePeripheral.cpp
+│   │   ├── submodes/
+│   │   │   └── hid/
+│   │   │       ├── ui/
+│   │   │       │   └── Page_BleHid.cpp
+│   │   │       └── SubModeBleHid.cpp
+│   │   ├── ui/
+│   │   │   └── Page_BleTools.cpp
+│   │   ├── BleSubModeManager.cpp
+│   │   └── BleVault.cpp
+│   ├── command/
+│   │   ├── remote/
+│   │   │   ├── CmdRemoteParser.cpp
+│   │   │   └── CmdRemoteSys.cpp
+│   │   ├── CmdCore.cpp
+│   │   ├── CmdMessageBus.cpp
+│   │   ├── CmdRouter.cpp
+│   │   └── CmdSysExecutor.cpp
+│   ├── core/
+│   │   ├── CoreTasks.cpp
+│   │   ├── CrashRecorder.cpp
+│   │   ├── ExpansionManager.cpp
+│   │   ├── LogicModuleManager.cpp
+│   │   ├── MemoryMonitor.cpp
+│   │   ├── NetServiceManager.cpp
+│   │   ├── SystemLogic.cpp
+│   │   ├── SystemState.cpp
+│   │   └── SysVault.cpp
+│   ├── gui/
+│   │   ├── commands/
+│   │   │   ├── CmdRemoteUi.cpp
+│   │   │   └── CmdUIExecutor.cpp
+│   │   ├── core/
+│   │   │   ├── DeclarativePage.cpp
+│   │   │   ├── FolderPage.cpp
+│   │   │   ├── Interface.cpp
+│   │   │   ├── MenuEngine.cpp
+│   │   │   ├── UIRegistry.cpp
+│   │   │   ├── UIStorage.cpp
+│   │   │   └── UIVault.cpp
+│   │   ├── display/
+│   │   │   ├── st7789/
+│   │   │   │   └── DisplayDriver_ST7789.cpp
+│   │   │   └── ui/
+│   │   │       └── Page_Display.cpp
+│   │   ├── input/
+│   │   │   └── Encoder.cpp
+│   │   ├── overlay/
+│   │   │   ├── KeyboardPage.cpp
+│   │   │   └── Terminal.cpp
+│   │   ├── remote/
+│   │   │   ├── RemoteCanvas.cpp
+│   │   │   └── RemoteUiBridge.cpp
+│   │   └── render/
+│   │       ├── UIGraph.cpp
+│   │       ├── UIHelpers.cpp
+│   │       ├── UILayout.cpp
+│   │       ├── UIRenderer.cpp
+│   │       └── UITheme.cpp
+│   ├── modules/
+│   │   ├── expansion_modules/
+│   │   │   └── Spectrometer/
+│   │   │       ├── ui/
+│   │   │       │   └── Page_Spectrometer.cpp
+│   │   │       ├── SpectrometerCmds.cpp
+│   │   │       ├── SpectrometerManager.cpp
+│   │   │       └── SpectrometerRemote.cpp
+│   │   ├── hardware/
+│   │   │   ├── ui/
+│   │   │   │   ├── AHT20DeviceProvider.cpp
+│   │   │   │   ├── AT24CDeviceProvider.cpp
+│   │   │   │   ├── BMP180DeviceProvider.cpp
+│   │   │   │   ├── DS3231DeviceProvider.cpp
+│   │   │   │   ├── I2cDeviceRegistry.cpp
+│   │   │   │   ├── INA3221DeviceProvider.cpp
+│   │   │   │   ├── MPU6050DeviceProvider.cpp
+│   │   │   │   └── QMC5883PDeviceProvider.cpp
+│   │   │   ├── AHT20Sensor.cpp
+│   │   │   ├── AS7341Sensor.cpp
+│   │   │   ├── AT24C.cpp
+│   │   │   ├── BMP180Sensor.cpp
+│   │   │   ├── DS3231Driver.cpp
+│   │   │   ├── GUVA_S12SD.cpp
+│   │   │   ├── INA3221Driver.cpp
+│   │   │   ├── INMP441Driver.cpp
+│   │   │   ├── MPU6050.cpp
+│   │   │   ├── PCF8574.cpp
+│   │   │   └── QMC5883P.cpp
+│   │   └── logic_modules/
+│   │       ├── Audio/
+│   │       │   ├── ui/
+│   │       │   │   └── Page_Audio.cpp
+│   │       │   ├── AudioCmds.cpp
+│   │       │   ├── AudioManager.cpp
+│   │       │   └── AudioRemote.cpp
+│   │       ├── Autorotate/
+│   │       │   ├── DisplayRotateManager.cpp
+│   │       │   ├── RotateCmds.cpp
+│   │       │   └── RotateRemote.cpp
+│   │       ├── Climate/
+│   │       │   ├── ui/
+│   │       │   │   └── Page_Climate.cpp
+│   │       │   ├── ClimateCmds.cpp
+│   │       │   ├── ClimateManager.cpp
+│   │       │   └── ClimateRemote.cpp
+│   │       ├── I2cScanner/
+│   │       │   ├── ui/
+│   │       │   │   ├── Page_I2C_Device.cpp
+│   │       │   │   └── Page_I2C_Scan.cpp
+│   │       │   ├── I2cScanner.cpp
+│   │       │   ├── I2cScannerCmds.cpp
+│   │       │   └── I2cScannerRemote.cpp
+│   │       ├── PinControl/
+│   │       │   ├── ui/
+│   │       │   │   └── Page_PinShields.cpp
+│   │       │   ├── PinControlCmds.cpp
+│   │       │   ├── PinControlManager.cpp
+│   │       │   └── PinControlRemote.cpp
+│   │       ├── Power/
+│   │       │   ├── ui/
+│   │       │   │   └── Page_Power.cpp
+│   │       │   ├── PowerCmds.cpp
+│   │       │   ├── PowerManager.cpp
+│   │       │   └── PowerRemote.cpp
+│   │       ├── RTC/
+│   │       │   ├── ui/
+│   │       │   │   └── Page_DateTime.cpp
+│   │       │   ├── RTCCmds.cpp
+│   │       │   ├── RTCManager.cpp
+│   │       │   └── RTCRemote.cpp
+│   │       └── TaskManager/
+│   │           ├── ui/
+│   │           │   └── Page_ESP.cpp
+│   │           ├── TaskManager.cpp
+│   │           ├── TaskManagerCmds.cpp
+│   │           └── TaskManagerRemote.cpp
+│   ├── net_services/
+│   │   ├── espnow/
+│   │   │   ├── ui/
+│   │   │   │   ├── Page_EspNow.cpp
+│   │   │   │   ├── Page_EspNowGpio.cpp
+│   │   │   │   └── Page_EspNowPeer.cpp
+│   │   │   ├── EspNowCmds.cpp
+│   │   │   ├── EspNowMaster.cpp
+│   │   │   ├── EspNowMasterPeers.cpp
+│   │   │   ├── EspNowMasterRx.cpp
+│   │   │   └── EspNowRemote.cpp
+│   │   ├── tcp/
+│   │   │   ├── tcp_client/
+│   │   │   │   ├── TcpClient.cpp
+│   │   │   │   ├── TcpClientCmds.cpp
+│   │   │   │   └── TcpClientRemote.cpp
+│   │   │   └── tcp_server/
+│   │   │       ├── ui/
+│   │   │       │   └── Page_TCPServer.cpp
+│   │   │       ├── TcpServer.cpp
+│   │   │       ├── TcpServerCmds.cpp
+│   │   │       └── TcpServerRemote.cpp
+│   │   ├── telegram/
+│   │   │   ├── menu/
+│   │   │   │   ├── TgMenuEspNow.cpp
+│   │   │   │   ├── TgMenuRouter.cpp
+│   │   │   │   └── TgMenuSD.cpp
+│   │   │   ├── ui/
+│   │   │   │   └── Page_Telegram.cpp
+│   │   │   ├── TelegramBot.cpp
+│   │   │   ├── TelegramCmds.cpp
+│   │   │   ├── TelegramFileSender.cpp
+│   │   │   ├── TelegramMsgPool.cpp
+│   │   │   ├── TelegramRemote.cpp
+│   │   │   └── TelegramUiHandler.cpp
+│   │   └── weather/
+│   │       ├── WeatherCmds.cpp
+│   │       ├── WeatherRemote.cpp
+│   │       └── WeatherService.cpp
+│   ├── SD/
+│   │   ├── command/
+│   │   │   ├── CmdRemoteSD.cpp
+│   │   │   └── CmdSDExecutor.cpp
+│   │   ├── ui/
+│   │   │   ├── Page_SD_Browser.cpp
+│   │   │   └── Page_SD_FileDetail.cpp
+│   │   └── SDManager.cpp
+│   ├── tables/
+│   │   ├── I2C_DeviceTable.cpp
+│   │   └── oui.cpp
+│   ├── uart/
+│   │   └── UartBridge.cpp
+│   ├── usb/
+│   │   └── USBHostManager.cpp
+│   ├── wifi/
+│   │   ├── arbitrator/
+│   │   │   ├── NetworkPersister.cpp
+│   │   │   ├── PendingCommand.cpp
+│   │   │   ├── WiFiArbitrator.cpp
+│   │   │   ├── WiFiEvents.cpp
+│   │   │   ├── WiFiHeaderPresenter.cpp
+│   │   │   ├── WiFiModeRegistry.cpp
+│   │   │   ├── WiFiTransitionPlanner.cpp
+│   │   │   ├── WiFiTransitionQueue.cpp
+│   │   │   └── WiFiTransitions.cpp
+│   │   ├── command/
+│   │   │   ├── handlers/
+│   │   │   │   └── StatusHandler.cpp
+│   │   │   ├── CmdNetExecutor.cpp
+│   │   │   └── CmdRemoteNet.cpp
+│   │   ├── modes/
+│   │   │   ├── AP/
+│   │   │   │   ├── ui/
+│   │   │   │   │   ├── Page_AP.cpp
+│   │   │   │   │   ├── Page_APClients.cpp
+│   │   │   │   │   └── Page_APInfo.cpp
+│   │   │   │   ├── APConfigBuilder.cpp
+│   │   │   │   └── MainModeAP.cpp
+│   │   │   ├── OFF/
+│   │   │   │   └── MainModeRadioOff.cpp
+│   │   │   ├── promiscuous/
+│   │   │   │   ├── ui/
+│   │   │   │   │   ├── Page_PromAPDetail.cpp
+│   │   │   │   │   ├── Page_PromAPList.cpp
+│   │   │   │   │   ├── Page_PromClientDetail.cpp
+│   │   │   │   │   ├── Page_PromClientList.cpp
+│   │   │   │   │   ├── Page_PromStats.cpp
+│   │   │   │   │   └── Page_WiFiPromiscuous.cpp
+│   │   │   │   └── MainModePromiscuous.cpp
+│   │   │   ├── STA/
+│   │   │   │   ├── ui/
+│   │   │   │   │   ├── Page_CoreSTA.cpp
+│   │   │   │   │   ├── Page_STA_Conn.cpp
+│   │   │   │   │   └── Page_STA_Info.cpp
+│   │   │   │   ├── MainModeSTA.cpp
+│   │   │   │   └── STAConfigBuilder.cpp
+│   │   │   └── STAscan/
+│   │   │       └── MainModeScan.cpp
+│   │   ├── submodes/
+│   │   │   ├── arp_sta_scan/
+│   │   │   │   ├── ui/
+│   │   │   │   │   └── Page_ARPScanner.cpp
+│   │   │   │   └── SubModeARP_STA.cpp
+│   │   │   ├── cycle_hand_deauth/
+│   │   │   │   ├── ui/
+│   │   │   │   │   └── Page_HdAutoLoop.cpp
+│   │   │   │   └── HdAutoLoop.cpp
+│   │   │   ├── deauth/
+│   │   │   │   ├── ui/
+│   │   │   │   │   └── Page_Deauth.cpp
+│   │   │   │   └── SubModeDeauth.cpp
+│   │   │   ├── ping_sweep/
+│   │   │   │   └── SubModePingSweep.cpp
+│   │   │   ├── sniffer/
+│   │   │   │   ├── ui/
+│   │   │   │   │   └── Page_Sniffer.cpp
+│   │   │   │   ├── SnifferCache.cpp
+│   │   │   │   ├── SnifferCapture.cpp
+│   │   │   │   ├── SnifferChannel.cpp
+│   │   │   │   ├── SnifferHandshake.cpp
+│   │   │   │   ├── SnifferParser.cpp
+│   │   │   │   ├── SnifferSink.cpp
+│   │   │   │   ├── SnifferWriter.cpp
+│   │   │   │   └── SubModeSniffer.cpp
+│   │   │   └── sta_portscan_tcp/
+│   │   │       ├── ui/
+│   │   │       │   └── Page_PortScanResult.cpp
+│   │   │       └── SubModePORT_SCAN_TCP.cpp
+│   │   ├── ui/
+│   │   │   ├── Page_DeviceContainer.cpp
+│   │   │   ├── Page_DeviceInfo.cpp
+│   │   │   ├── Page_WiFiSettings.cpp
+│   │   │   └── Page_WiFiTools.cpp
+│   │   ├── NetVault.cpp
+│   │   ├── SubModeManager.cpp
+│   │   └── wifi_storage.cpp
+│   └── main.cpp
+└── include/
+    ├── ble/
+    │   ├── arbitrator/
+    │   │   ├── BleArbitrator.h
+    │   │   └── BleHeaderPresenter.h
+    │   ├── command/
+    │   │   └── BleCmds.h
+    │   ├── modes/
+    │   │   ├── observer/
+    │   │   │   ├── ui/
+    │   │   │   │   └── Page_BleScan.h
+    │   │   │   └── MainModeBleObserver.h
+    │   │   ├── OFF/
+    │   │   │   └── MainModeBleOff.h
+    │   │   ├── peripheral/
+    │   │   │   ├── ui/
+    │   │   │   │   └── Page_BlePeripheral.h
+    │   │   │   └── MainModeBlePeripheral.h
+    │   │   └── IBleMainMode.h
+    │   ├── submodes/
+    │   │   ├── hid/
+    │   │   │   ├── ui/
+    │   │   │   │   └── Page_BleHid.h
+    │   │   │   └── SubModeBleHid.h
+    │   │   └── IBleSubMode.h
+    │   ├── ui/
+    │   │   └── Page_BleTools.h
+    │   ├── BleConfig.h
+    │   ├── BleEnable.h
+    │   ├── BleSubModeManager.h
+    │   └── BleVault.h
+    ├── command/
+    │   ├── CmdApi.h
+    │   ├── CmdCore.h
+    │   ├── CmdRemoteParser.h
+    │   ├── CmdSysExecutor.h
+    │   └── LogPush.h
+    ├── configs/
+    │   ├── PINS/
+    │   │   ├── master/
+    │   │   │   └── ESP32-S3 DevKitC-1U/
+    │   │   │       └── PINS.h
+    │   │   └── slaves/
+    │   │       ├── ESP32-32U-Slave/
+    │   │       │   └── PINS.h
+    │   │       └── ESP32-S3-Slave/
+    │   │           └── PINS.h
+    │   ├── BoardPins.h
+    │   ├── CommandsConfig.h
+    │   ├── CoreConfig.h
+    │   └── HardwareConfig.h
+    ├── core/
+    │   ├── CoreTasks.h
+    │   ├── CrashRecorder.h
+    │   ├── ExpansionManager.h
+    │   ├── I2c2Mutex.h
+    │   ├── I2cMutex.h
+    │   ├── LogicModuleManager.h
+    │   ├── MemoryMonitor.h
+    │   ├── NetServiceManager.h
+    │   ├── SystemLogic.h
+    │   ├── SystemState.h
+    │   └── SysVault.h
+    ├── gui/
+    │   ├── backend/
+    │   │   └── DisplayBackend.h
+    │   ├── commands/
+    │   │   └── UICmdsCore.h
+    │   ├── core/
+    │   │   ├── AppPage.h
+    │   │   ├── DeclarativePage.h
+    │   │   ├── FolderPage.h
+    │   │   ├── Interface.h
+    │   │   ├── MenuEngine.h
+    │   │   ├── UIConfig.h
+    │   │   ├── UIEnable.h
+    │   │   ├── UIRegistry.h
+    │   │   ├── UIStorage.h
+    │   │   └── UIVault.h
+    │   ├── display/
+    │   │   ├── st7789/
+    │   │   │   └── DisplayDriver_ST7789.h
+    │   │   ├── ui/
+    │   │   │   └── Page_Display.h
+    │   │   └── DisplayTypes.h
+    │   ├── input/
+    │   │   └── Encoder.h
+    │   ├── media/
+    │   │   └── RuvkatLogo.h
+    │   ├── overlay/
+    │   │   ├── KeyboardPage.h
+    │   │   └── Terminal.h
+    │   ├── remote/
+    │   │   ├── RemoteCanvas.h
+    │   │   ├── RemoteUiBridge.h
+    │   │   └── RemoteUiProto.h
+    │   ├── render/
+    │   │   ├── style.h
+    │   │   ├── UIGraph.h
+    │   │   ├── UIHelpers.h
+    │   │   ├── UILayout.h
+    │   │   ├── UIRenderer.h
+    │   │   └── UITheme.h
+    │   └── New Text Document.txt
+    ├── modules/
+    │   ├── expansion_modules/
+    │   │   ├── Spectrometer/
+    │   │   │   ├── ui/
+    │   │   │   │   └── Page_Spectrometer.h
+    │   │   │   ├── SpectrometerCmds.h
+    │   │   │   └── SpectrometerManager.h
+    │   │   ├── ExpansionModulesCmds.h
+    │   │   ├── ExpansionModulesEnable.h
+    │   │   └── IExpansionModule.h
+    │   ├── hardware/
+    │   │   ├── ui/
+    │   │   │   └── I2cDeviceProvider.h
+    │   │   ├── AHT20Sensor.h
+    │   │   ├── AS7341Sensor.h
+    │   │   ├── AT24C.h
+    │   │   ├── BMP180Sensor.h
+    │   │   ├── DS3231Driver.h
+    │   │   ├── GUVA_S12SD.h
+    │   │   ├── HardwareModulesEnable.h
+    │   │   ├── INA3221Driver.h
+    │   │   ├── INMP441Driver.h
+    │   │   ├── MPU6050.h
+    │   │   ├── PCF8574.h
+    │   │   └── QMC5883P.h
+    │   └── logic_modules/
+    │       ├── Audio/
+    │       │   ├── ui/
+    │       │   │   └── Page_Audio.h
+    │       │   ├── AudioCmds.h
+    │       │   └── AudioManager.h
+    │       ├── Autorotate/
+    │       │   ├── DisplayRotateManager.h
+    │       │   └── RotateCmds.h
+    │       ├── Climate/
+    │       │   ├── ui/
+    │       │   │   └── Page_Climate.h
+    │       │   ├── ClimateCmds.h
+    │       │   └── ClimateManager.h
+    │       ├── I2cScanner/
+    │       │   ├── ui/
+    │       │   │   ├── Page_I2C_Device.h
+    │       │   │   └── Page_I2C_Scan.h
+    │       │   ├── I2cScanner.h
+    │       │   └── I2cScannerCmds.h
+    │       ├── PinControl/
+    │       │   ├── ui/
+    │       │   │   └── Page_PinShields.h
+    │       │   ├── PinControlCmds.h
+    │       │   └── PinControlManager.h
+    │       ├── Power/
+    │       │   ├── ui/
+    │       │   │   └── Page_Power.h
+    │       │   ├── PowerCmds.h
+    │       │   └── PowerManager.h
+    │       ├── RTC/
+    │       │   ├── ui/
+    │       │   │   └── Page_DateTime.h
+    │       │   ├── RTCCmds.h
+    │       │   └── RTCManager.h
+    │       ├── TaskManager/
+    │       │   ├── ui/
+    │       │   │   └── Page_ESP.h
+    │       │   ├── TaskManager.h
+    │       │   └── TaskManagerCmds.h
+    │       ├── ILogicModule.h
+    │       ├── LogicModulesCmds.h
+    │       └── LogicModulesEnable.h
+    ├── net_services/
+    │   ├── espnow/
+    │   │   ├── ui/
+    │   │   │   ├── Page_EspNow.h
+    │   │   │   ├── Page_EspNowGpio.h
+    │   │   │   └── Page_EspNowPeer.h
+    │   │   ├── EspNowCmds.h
+    │   │   └── EspNowMaster.h
+    │   ├── tcp/
+    │   │   ├── tcp_client/
+    │   │   │   ├── TcpClient.h
+    │   │   │   └── TcpClientCmds.h
+    │   │   └── tcp_server/
+    │   │       ├── ui/
+    │   │       │   └── Page_TCPServer.h
+    │   │       ├── TcpServer.h
+    │   │       └── TcpServerCmds.h
+    │   ├── telegram/
+    │   │   ├── menu/
+    │   │   │   ├── ITgMenuSection.h
+    │   │   │   ├── TgMenuEspNow.h
+    │   │   │   ├── TgMenuRouter.h
+    │   │   │   └── TgMenuSD.h
+    │   │   ├── ui/
+    │   │   │   └── Page_Telegram.h
+    │   │   ├── TelegramBot.h
+    │   │   ├── TelegramCmds.h
+    │   │   └── TelegramMessageData.h
+    │   ├── weather/
+    │   │   ├── WeatherCmds.h
+    │   │   └── WeatherService.h
+    │   ├── instruction_new_service.txt
+    │   ├── IService.h
+    │   ├── NetServiceCmds.h
+    │   └── NetServicesEnable.h
+    ├── SD/
+    │   ├── command/
+    │   │   └── SDCmds.h
+    │   ├── ui/
+    │   │   ├── Page_SD_Browser.h
+    │   │   └── Page_SD_FileDetail.h
+    │   ├── SDEnable.h
+    │   ├── SDManager.h
+    │   └── StorageConfig.h
+    ├── tables/
+    │   ├── I2C_DeviceTable.h
+    │   ├── oui.h
+    │   └── port_lists.h
+    ├── uart/
+    │   └── UartBridge.h
+    ├── usb/
+    │   └── USBHostManager.h
+    └── wifi/
+        ├── arbitrator/
+        │   ├── NetworkPersister.h
+        │   ├── PendingCommand.h
+        │   ├── WiFiArbitrator.h
+        │   ├── WiFiEvents.h
+        │   ├── WiFiHeaderPresenter.h
+        │   ├── WiFiModeRegistry.h
+        │   ├── WiFiTransitionPlanner.h
+        │   ├── WiFiTransitionQueue.h
+        │   └── WiFiTransitions.h
+        ├── command/
+        │   ├── handlers/
+        │   │   └── StatusHandler.h
+        │   ├── SubModeContext.h
+        │   └── WiFiCmds.h
+        ├── modes/
+        │   ├── AP/
+        │   │   ├── ui/
+        │   │   │   ├── Page_AP.h
+        │   │   │   ├── Page_APClients.h
+        │   │   │   └── Page_APInfo.h
+        │   │   ├── APConfigBuilder.h
+        │   │   └── MainModeAP.h
+        │   ├── OFF/
+        │   │   └── MainModeRadioOff.h
+        │   ├── promiscuous/
+        │   │   ├── ui/
+        │   │   │   ├── Page_PromAPDetail.h
+        │   │   │   ├── Page_PromAPList.h
+        │   │   │   ├── Page_PromClientDetail.h
+        │   │   │   ├── Page_PromClientList.h
+        │   │   │   ├── Page_PromStats.h
+        │   │   │   └── Page_WiFiPromiscuous.h
+        │   │   └── MainModePromiscuous.h
+        │   ├── STA/
+        │   │   ├── ui/
+        │   │   │   ├── Page_coreSTA.h
+        │   │   │   ├── Page_STA_Conn.h
+        │   │   │   └── Page_STA_Info.h
+        │   │   ├── MainModeSTA.h
+        │   │   └── STAConfigBuilder.h
+        │   ├── STAscan/
+        │   │   └── MainModeScan.h
+        │   └── IMainMode.h
+        ├── submodes/
+        │   ├── arp_sta_scan/
+        │   │   ├── ui/
+        │   │   │   └── Page_ARPScanner.h
+        │   │   └── SubModeARP_STA.h
+        │   ├── cycle_hand_deauth/
+        │   │   ├── ui/
+        │   │   │   └── Page_HdAutoLoop.h
+        │   │   └── HdAutoLoop.h
+        │   ├── deauth/
+        │   │   ├── ui/
+        │   │   │   └── Page_Deauth.h
+        │   │   └── SubModeDeauth.h
+        │   ├── ping_sweep/
+        │   │   └── SubModePingSweep.h
+        │   ├── sniffer/
+        │   │   ├── ui/
+        │   │   │   └── Page_Sniffer.h
+        │   │   ├── SnifferCache.h
+        │   │   ├── SnifferCapture.h
+        │   │   ├── SnifferChannel.h
+        │   │   ├── SnifferHandshake.h
+        │   │   ├── SnifferParser.h
+        │   │   ├── SnifferSink.h
+        │   │   ├── SnifferTypes.h
+        │   │   ├── SnifferWriter.h
+        │   │   └── SubModeSniffer.h
+        │   ├── sta_portscan_tcp/
+        │   │   ├── ui/
+        │   │   │   └── Page_PortScanResult.h
+        │   │   └── SubModePORT_SCAN_TCP.h
+        │   └── ISubMode.h
+        ├── ui/
+        │   ├── Page_DeviceContainer.h
+        │   ├── Page_DeviceInfo.h
+        │   ├── Page_WiFiSettings.h
+        │   ├── Page_WiFiTools.h
+        │   └── WiFiUiHelpers.h
+        ├── NetConfig.h
+        ├── NetVault.h
+        ├── SubModeManager.h
+        ├── wifi_storage.h
+        └── WiFiEnable.h
